@@ -26,19 +26,24 @@ HTML/CSS/JavaScriptのみ（ライブラリなし）。初回表示後はオフ�
 
 変更後は `sw.js` の `CACHE = 'mpc-v1'` を `mpc-v2` のように1つ上げてからアップロードすると、スマホ側も確実に新しい版へ切り替わる。
 
-## 無料で公開する方法（どちらか1つ）
+## 公開先（GitHub Pages・無料）
 
-### A. Netlify Drop（いちばん簡単）
-1. https://app.netlify.com/drop を開く（無料アカウント作成）
-2. この `mercari-price-calc` フォルダごとドラッグ＆ドロップ
-3. 表示された `https://〜.netlify.app` をスマホで開く
+- 公開URL：https://tsuguru-code.github.io/mercari-price-calc/
+- リポジトリ：https://github.com/tsuguru-code/mercari-price-calc （公開リポジトリ）
+- `main` ブランチに push すると、1〜2分で公開版に反映される。
 
-### B. GitHub Pages
-1. GitHubで新しいリポジトリを作り、このフォルダの中身をアップロード
-2. Settings → Pages → Branch を `main` / `(root)` にして保存
-3. `https://ユーザー名.github.io/リポジトリ名/` をスマホで開く
-
-※ オフライン動作とホーム画面追加には https が必要（上の2つはどちらも https）。
+### 修正を公開版へ反映する手順
+1. ファイルを修正（ルールなら `rules.js`、見た目なら `style.css` / `index.html`）
+2. `sw.js` の `CACHE = 'mpc-v1'` の数字を1つ上げる
+3. PCで動作確認（下記）
+4. このフォルダで
+   ```
+   git add -A
+   git commit -m "変更内容"
+   git push
+   ```
+5. 1〜2分後、スマホでアプリを開く → 一度閉じてもう一度開くと新しい版になる
+   （1回目の起動時に裏で新しい版を取り込み、2回目から表示される仕組み）
 
 ## Androidのホーム画面に追加
 ChromeでURLを開く → 右上「︙」→「ホーム画面に追加」（または「アプリをインストール」）。
